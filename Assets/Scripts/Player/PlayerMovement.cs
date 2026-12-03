@@ -34,7 +34,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float wallSlideSpeed = 2f;
     [SerializeField] private float wallJumpDirection = 1;
 
-    public Animator anim;
+    Animator anim => this.GetComponent<Animator>();
 
     private bool isWalking;
     private bool isJumping;
