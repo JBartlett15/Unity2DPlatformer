@@ -5,7 +5,7 @@ using UnityEngine;
 public class BasicEnemy : MonoBehaviour
 {
     Rigidbody2D rb => this.GetComponent<Rigidbody2D>();
-    public bool isFacingRight;
+    public bool isFacingRight = true;
     Vector2 direction;
     [SerializeField] float speed;
 

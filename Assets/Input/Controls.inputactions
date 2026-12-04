@@ -35,6 +35,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "a95fd28c-c9ff-46d1-ab8f-affe32e36589",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -227,8 +237,8 @@
                 },
                 {
                     "name": "",
-                    "id": "f0f5584a-02a4-4ac6-975f-a7f952d0abbd",
-                    "path": "<Gamepad>/buttonWest",
+                    "id": "e2bc20d5-5682-4913-b03d-cf727e2eda4a",
+                    "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -238,12 +248,34 @@
                 },
                 {
                     "name": "",
-                    "id": "5722c7d4-3e6f-4bd2-a6cb-6b344c8b427e",
-                    "path": "<Gamepad>/buttonEast",
+                    "id": "6c47c5e3-da80-412a-beda-92936a1ac39d",
+                    "path": "<Keyboard>/c",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Run",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d311e5e8-a16c-40d8-832e-82d30817cfa7",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9df06264-11f2-43c4-854d-49a7ec20838d",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

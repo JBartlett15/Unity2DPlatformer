@@ -16,7 +16,7 @@ public class RespawnController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Obstacle") || collision.CompareTag("DeathPlane")) StartCoroutine(Respawn());
+        if (collision.CompareTag("Obstacle") || collision.CompareTag("DeathPlane") || collision.CompareTag("Enemy")) StartCoroutine(Respawn());
     }
 
     IEnumerator Respawn()
