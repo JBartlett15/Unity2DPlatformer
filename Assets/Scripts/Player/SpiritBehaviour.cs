@@ -5,11 +5,16 @@ public class SpiritBehaviour : MonoBehaviour
 {
     [SerializeField] Transform playerPoint;
     public bool followingPlayer = true;
-    [SerializeField] Transform target;
+    [SerializeField] GameObject target;
+
+    [SerializeField] float speed;
 
     public Controls controls;
     private InputAction interact;
 
+
+    InteractType interactType;
+    
     void Awake()
     {
         controls = new Controls();
@@ -32,28 +37,49 @@ public class SpiritBehaviour : MonoBehaviour
     {
         if (followingPlayer)
         {
-            transform.position = playerPoint.position;
+            //transform.position = playerPoint.position;
+            transform.position = Vector2.Lerp(transform.position, playerPoint.position, Time.deltaTime * speed);
         }
         else
         {
-            transform.position = target.position;
+            //transform.position = target.transform.position;
+            transform.position = Vector2.Lerp(transform.position, target.transform.position, Time.deltaTime * speed);
         }
 
         if (interact.WasPressedThisFrame())
         {
-            print("interact");
+            print(interactType);
+                        
+            if(interactType == InteractType.Enemy)
+            {
+                target.SetActive(false);
+                target = null;
+            }
         }
     }
 
-    public void NewTarget(Transform nTarget)
+    public void NewTarget(GameObject nTarget, InteractType type)
     {
         target = nTarget;
+        interactType = type;
         followingPlayer = false;
     }
 
     public void ResumeFollow()
     {
         followingPlayer = true;
+        interactType = InteractType.None;
     }
 
+    void Start()
+    {
+        ResumeFollow();
+    }
+
+}
+
+public enum InteractType
+{
+    Enemy,
+    None
 }

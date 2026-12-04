@@ -3,6 +3,7 @@ using UnityEngine;
 public class RadiusBehaviour : MonoBehaviour
 {
     [SerializeField] GameObject spirit;
+    [SerializeField] Transform player;
     GameObject target;
 
     private void OnTriggerEnter2D(Collider2D col)
@@ -10,7 +11,7 @@ public class RadiusBehaviour : MonoBehaviour
         if(col.CompareTag("Enemy"))
         {
             target = col.gameObject;
-            spirit.GetComponent<SpiritBehaviour>().NewTarget(target.transform);
+            spirit.GetComponent<SpiritBehaviour>().NewTarget(target, InteractType.Enemy);
         }
     }
 
@@ -21,5 +22,10 @@ public class RadiusBehaviour : MonoBehaviour
         {
             spirit.GetComponent<SpiritBehaviour>().ResumeFollow();
         }
+    }
+
+    void Update()
+    {
+        transform.position = player.position;
     }
 }
