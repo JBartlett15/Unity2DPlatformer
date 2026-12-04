@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 4147145871795863536}
   - component: {fileID: 984245488950613926}
   - component: {fileID: 7030112484542593264}
+  - component: {fileID: 1079880680555549076}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -279,6 +280,26 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!232 &1079880680555549076
+DistanceJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3746871765596735277}
+  m_Enabled: 0
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_AutoConfigureConnectedAnchor: 0
+  m_Anchor: {x: 0, y: 0}
+  m_ConnectedAnchor: {x: 0, y: 0}
+  m_AutoConfigureDistance: 1
+  m_Distance: 6.77
+  m_MaxDistanceOnly: 0
 --- !u!1 &8225954527877213957
 GameObject:
   m_ObjectHideFlags: 0

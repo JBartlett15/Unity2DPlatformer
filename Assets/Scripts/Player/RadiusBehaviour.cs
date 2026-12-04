@@ -13,6 +13,11 @@ public class RadiusBehaviour : MonoBehaviour
             target = col.gameObject;
             spirit.GetComponent<SpiritBehaviour>().NewTarget(target, InteractType.Enemy);
         }
+        else if (col.CompareTag("HookPoint"))
+        {
+            target = col.gameObject;
+            spirit.GetComponent<SpiritBehaviour>().NewTarget(target, InteractType.Swing);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D col)

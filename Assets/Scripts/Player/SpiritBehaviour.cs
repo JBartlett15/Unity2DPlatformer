@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class SpiritBehaviour : MonoBehaviour
 {
     [SerializeField] Transform playerPoint;
+    [SerializeField] DistanceJoint2D hook;
     public bool followingPlayer = true;
     [SerializeField] GameObject target;
 
@@ -48,18 +49,33 @@ public class SpiritBehaviour : MonoBehaviour
 
         if (interact.WasPressedThisFrame())
         {
-            print(interactType);
+            print("Interact: " + interactType);
                         
             if(interactType == InteractType.Enemy)
             {
                 target.SetActive(false);
-                target = null;
+                ResumeFollow();
+            }
+            else if (interactType == InteractType.Swing)
+            {
+                hook.enabled = true;
+                hook.connectedAnchor = target.transform.position;
+            }
+        }
+        if(interact.WasReleasedThisFrame())
+        {
+            print("Let go of interact");
+
+            if (interactType == InteractType.Swing)
+            {
+                ResumeFollow();
             }
         }
     }
 
     public void NewTarget(GameObject nTarget, InteractType type)
     {
+        if (target != null) return;
         target = nTarget;
         interactType = type;
         followingPlayer = false;
@@ -67,6 +83,8 @@ public class SpiritBehaviour : MonoBehaviour
 
     public void ResumeFollow()
     {
+        hook.enabled = false;
+        target = null;
         followingPlayer = true;
         interactType = InteractType.None;
     }
@@ -81,5 +99,6 @@ public class SpiritBehaviour : MonoBehaviour
 public enum InteractType
 {
     Enemy,
+    Swing,
     None
 }
