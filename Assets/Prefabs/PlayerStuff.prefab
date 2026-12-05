@@ -116,7 +116,7 @@ Transform:
   m_GameObject: {fileID: 2105809490431862602}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.26513, y: 0.43002, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -138,6 +138,7 @@ GameObject:
   - component: {fileID: 1863624851184539766}
   - component: {fileID: 1287237101491446834}
   - component: {fileID: 2187842700601007757}
+  - component: {fileID: 7635301642937304862}
   m_Layer: 0
   m_Name: Spirit
   m_TagString: Untagged
@@ -154,7 +155,7 @@ Transform:
   m_GameObject: {fileID: 3072396082573001895}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 2, y: 0, z: 0}
   m_LocalScale: {x: 0.9, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -232,10 +233,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   playerPoint: {fileID: 482628001126874738}
-  hook: {fileID: 6593047697475952650}
-  followingPlayer: 1
   target: {fileID: 0}
+  player: {fileID: 7384817304271681203}
   speed: 30
+  followingPlayer: 1
+--- !u!58 &7635301642937304862
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3072396082573001895}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.5
 --- !u!1 &3401014108622643068
 GameObject:
   m_ObjectHideFlags: 0
@@ -485,6 +522,10 @@ PrefabInstance:
       propertyPath: m_Distance
       value: 0.5051843
       objectReference: {fileID: 0}
+    - target: {fileID: 1189041371765371846, guid: 7976bb32ffc99e84a9e50a13b043e2d5, type: 3}
+      propertyPath: m_SortingOrder
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 2112622291623423004, guid: 7976bb32ffc99e84a9e50a13b043e2d5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -534,7 +575,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8225954527877213957, guid: 7976bb32ffc99e84a9e50a13b043e2d5, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7976bb32ffc99e84a9e50a13b043e2d5, type: 3}
@@ -543,8 +585,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2112622291623423004, guid: 7976bb32ffc99e84a9e50a13b043e2d5, type: 3}
   m_PrefabInstance: {fileID: 6161966845890982302}
   m_PrefabAsset: {fileID: 0}
---- !u!232 &6593047697475952650 stripped
-DistanceJoint2D:
-  m_CorrespondingSourceObject: {fileID: 1079880680555549076, guid: 7976bb32ffc99e84a9e50a13b043e2d5, type: 3}
+--- !u!1 &7384817304271681203 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3746871765596735277, guid: 7976bb32ffc99e84a9e50a13b043e2d5, type: 3}
   m_PrefabInstance: {fileID: 6161966845890982302}
   m_PrefabAsset: {fileID: 0}

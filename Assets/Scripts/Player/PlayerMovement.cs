@@ -108,7 +108,7 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y - apexBonus);
         lastVerticalVelocity = rb.linearVelocity.y;
 
-        if (rb.linearVelocity.x > 0 || rb.linearVelocity.x < 0)
+        if (horizontal != 0)
         {
             anim.SetBool("Walking", true);
             isWalking = true;

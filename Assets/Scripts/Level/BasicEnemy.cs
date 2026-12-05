@@ -7,7 +7,7 @@ public class BasicEnemy : MonoBehaviour
     Rigidbody2D rb => this.GetComponent<Rigidbody2D>();
     public bool isFacingRight = true;
     Vector2 direction;
-    [SerializeField] float speed;
+    [SerializeField] float speed = 1;
 
     Vector2 startPos;
     private void Start()
@@ -27,7 +27,7 @@ public class BasicEnemy : MonoBehaviour
             rb.linearVelocity = new Vector2(-speed, rb.linearVelocity.y);
             direction = Vector2.left;
         }
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, 0.5f);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, 1);
         Debug.DrawRay(transform.position, direction, Color.green);
         if(hit.collider != null) if (hit.collider.CompareTag("Ground")) isFacingRight = !isFacingRight;
     }

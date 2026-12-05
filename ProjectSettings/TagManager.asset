@@ -9,6 +9,7 @@ TagManager:
   - DeathPlane
   - Enemy
   - HookPoint
+  - Collectible
   layers:
   - Default
   - TransparentFX

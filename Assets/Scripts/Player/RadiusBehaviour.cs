@@ -18,6 +18,11 @@ public class RadiusBehaviour : MonoBehaviour
             target = col.gameObject;
             spirit.GetComponent<SpiritBehaviour>().NewTarget(target, InteractType.Swing);
         }
+        else if (col.CompareTag("Collectible"))
+        {            
+            target = col.gameObject;
+            spirit.GetComponent<SpiritBehaviour>().NewTarget(col.gameObject, InteractType.Collectible);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D col)

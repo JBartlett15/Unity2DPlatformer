@@ -3,19 +3,19 @@ using UnityEngine.InputSystem;
 
 public class SpiritBehaviour : MonoBehaviour
 {
-    [SerializeField] Transform playerPoint;
-    [SerializeField] DistanceJoint2D hook;
-    public bool followingPlayer = true;
+    [SerializeField] Transform playerPoint;    
     [SerializeField] GameObject target;
-
+    [SerializeField] GameObject player;
     [SerializeField] float speed;
 
     public Controls controls;
     private InputAction interact;
 
+    DistanceJoint2D hook;
+    public bool followingPlayer = true;
 
     InteractType interactType;
-    
+
     void Awake()
     {
         controls = new Controls();
@@ -50,8 +50,8 @@ public class SpiritBehaviour : MonoBehaviour
         if (interact.WasPressedThisFrame())
         {
             print("Interact: " + interactType);
-                        
-            if(interactType == InteractType.Enemy)
+
+            if (interactType == InteractType.Enemy)
             {
                 target.SetActive(false);
                 ResumeFollow();
@@ -61,11 +61,10 @@ public class SpiritBehaviour : MonoBehaviour
                 hook.enabled = true;
                 hook.connectedAnchor = target.transform.position;
             }
-        }
-        if(interact.WasReleasedThisFrame())
-        {
-            print("Let go of interact");
+        }                
 
+        if (interact.WasReleasedThisFrame())
+        {
             if (interactType == InteractType.Swing)
             {
                 ResumeFollow();
@@ -91,14 +90,25 @@ public class SpiritBehaviour : MonoBehaviour
 
     void Start()
     {
+        hook = player.GetComponent<DistanceJoint2D>();
         ResumeFollow();
     }
 
+    void OnTriggerEnter2D(Collider2D col)
+    {
+        if(interactType == InteractType.Collectible && target == col.gameObject)
+        {
+            target.SetActive(false);
+            player.GetComponent<ScoreManager>().ScoreChange(100);
+            ResumeFollow();
+        }
+    }
 }
 
 public enum InteractType
 {
     Enemy,
     Swing,
+    Collectible,
     None
 }
