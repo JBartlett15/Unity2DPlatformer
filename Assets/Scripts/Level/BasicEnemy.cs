@@ -8,8 +8,8 @@ public class BasicEnemy : MonoBehaviour
     public bool isFacingRight = true;
     Vector2 direction;
     [SerializeField] float speed = 1;
-
     Vector2 startPos;
+
     private void Start()
     {
         startPos = transform.position;
@@ -27,9 +27,9 @@ public class BasicEnemy : MonoBehaviour
             rb.linearVelocity = new Vector2(-speed, rb.linearVelocity.y);
             direction = Vector2.left;
         }
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, 1);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, .75f);
         Debug.DrawRay(transform.position, direction, Color.green);
-        if(hit.collider != null) if (hit.collider.CompareTag("Ground")) isFacingRight = !isFacingRight;
+        if (hit.collider != null) { if (hit.collider.CompareTag("Ground")) isFacingRight = !isFacingRight; }
     }
 
     /*

@@ -235,8 +235,10 @@ MonoBehaviour:
   playerPoint: {fileID: 482628001126874738}
   target: {fileID: 0}
   player: {fileID: 7384817304271681203}
+  radius: {fileID: 7712698727522720597}
   speed: 30
   followingPlayer: 1
+  interactType: 0
 --- !u!58 &7635301642937304862
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -380,6 +382,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 5247325738161003906}
   offset: {x: 0, y: 1, z: -10}
+  leftX: 0
+  rightX: 100000
 --- !u!1 &5304677792913904941
 GameObject:
   m_ObjectHideFlags: 0
@@ -510,6 +514,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   spirit: {fileID: 3072396082573001895}
   player: {fileID: 5247325738161003906}
+  target: {fileID: 0}
+  possibleTargets: []
 --- !u!1001 &6161966845890982302
 PrefabInstance:
   m_ObjectHideFlags: 0

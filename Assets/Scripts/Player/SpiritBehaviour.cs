@@ -3,9 +3,10 @@ using UnityEngine.InputSystem;
 
 public class SpiritBehaviour : MonoBehaviour
 {
-    [SerializeField] Transform playerPoint;    
-    [SerializeField] GameObject target;
+    [SerializeField] Transform playerPoint;   
+    
     [SerializeField] GameObject player;
+    [SerializeField] GameObject radius;
     [SerializeField] float speed;
 
     public Controls controls;
@@ -14,7 +15,8 @@ public class SpiritBehaviour : MonoBehaviour
     DistanceJoint2D hook;
     public bool followingPlayer = true;
 
-    InteractType interactType;
+    [SerializeField] GameObject target;
+    [SerializeField] InteractType interactType;
 
     void Awake()
     {
@@ -49,12 +51,12 @@ public class SpiritBehaviour : MonoBehaviour
 
         if (interact.WasPressedThisFrame())
         {
-            print("Interact: " + interactType);
+            //print("Interact: " + interactType);
 
             if (interactType == InteractType.Enemy)
             {
                 target.SetActive(false);
-                ResumeFollow();
+                radius.GetComponent<RadiusBehaviour>().CheckTarget();
             }
             else if (interactType == InteractType.Swing)
             {
@@ -67,22 +69,23 @@ public class SpiritBehaviour : MonoBehaviour
         {
             if (interactType == InteractType.Swing)
             {
-                ResumeFollow();
+                hook.enabled = false;
             }
         }
     }
 
     public void NewTarget(GameObject nTarget, InteractType type)
-    {
+    {        
+
         if (target != null) return;
+        //print("New target");
         target = nTarget;
         interactType = type;
         followingPlayer = false;
     }
 
     public void ResumeFollow()
-    {
-        hook.enabled = false;
+    {        
         target = null;
         followingPlayer = true;
         interactType = InteractType.None;
